@@ -1,3 +1,8 @@
+import { staticMode } from './staticDaily';
+import { localBoard, localSubmit, localUpdateName } from './localLeaderboard';
+
+export const localLeaderboard = staticMode;
+
 const PLAYER_KEY = 'wiki-chronicle:player';
 let memoryPlayer = null;
 
@@ -34,11 +39,17 @@ async function readResponse(response) {
 }
 
 export async function getLeaderboard() {
+  if (staticMode) return localBoard();
   return readResponse(await fetch('/api/leaderboard', { cache: 'no-store' }));
 }
 
 export async function updatePlayerName(name) {
   const identity = player();
+  if (staticMode) {
+    const data = localUpdateName(identity.id, name);
+    savePlayerName(name);
+    return data;
+  }
   const data = await readResponse(await fetch('/api/leaderboard', {
     method: 'PATCH', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ playerId: identity.id, name }),
@@ -57,8 +68,13 @@ export function savePlayerName(name) {
   }
 }
 
-export async function submitDailyScore(day, clicks, elapsedMs, name, challengeVersion) {
+export async function submitDailyScore(day, clicks, elapsedMs, name, challengeVersion, wikiName) {
   const identity = player();
+  if (staticMode) {
+    const data = localSubmit({ playerId: identity.id, day, clicks, elapsedMs, name, wikiName });
+    savePlayerName(name);
+    return data;
+  }
   const data = await readResponse(await fetch('/api/leaderboard', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -67,3 +83,4 @@ export async function submitDailyScore(day, clicks, elapsedMs, name, challengeVe
   savePlayerName(name);
   return data;
 }
+

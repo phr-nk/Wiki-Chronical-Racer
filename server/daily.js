@@ -6,8 +6,9 @@ import { dailyRoutes } from '../shared/dailyRoutes.js';
 import { extraDailyRoutes } from '../shared/extraDailyRoutes.js';
 import { cleanTitle } from '../shared/wikiLinks.js';
 import { DAILY_WIKIS, fetchDailyPage } from './dailyWiki.js';
+import { DAILY_VERSION } from '../shared/dailyWikis.js';
 
-export const DAILY_VERSION = 'multi-wiki-v3';
+export { DAILY_VERSION };
 export const MAX_DAILY_CLICKS = 8;
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dataDir = process.env.LEADERBOARD_DATA_DIR || path.join(root, 'data');

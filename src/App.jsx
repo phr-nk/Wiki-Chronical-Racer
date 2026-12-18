@@ -12,9 +12,15 @@ import { fetchDailyChallenge, readDailyBest, saveDailyBest, todayKey } from './d
 import { submitDailyScore } from './leaderboard';
 import { cleanTitle, connectWiki, getArticle, getDestinationSummary, getRandomRoute, goalTitle, resolveTitle } from './wiki';
 import { useRaceClock } from './useRaceClock';
+import { staticMode } from './staticDaily';
 
 const sameTitle = (a, b) => cleanTitle(a).toLowerCase() === cleanTitle(b).toLowerCase();
-const currentPage = () => window.location.pathname.replace(/\/$/, '') === '/leaderboard' ? 'leaderboard' : 'race';
+const homeHref = () => staticMode ? window.location.pathname : '/';
+const boardHref = () => staticMode ? '#leaderboard' : '/leaderboard';
+const setupHref = () => staticMode ? '#wiki-setup' : '/#wiki-setup';
+const currentPage = () => (staticMode
+  ? window.location.hash === '#leaderboard'
+  : window.location.pathname.replace(/\/$/, '') === '/leaderboard') ? 'leaderboard' : 'race';
 
 export default function App() {
   const [page, setPage] = useState(currentPage);
@@ -39,7 +45,11 @@ export default function App() {
   useEffect(() => {
     const onPopState = () => setPage(currentPage());
     window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    window.addEventListener('hashchange', onPopState);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      window.removeEventListener('hashchange', onPopState);
+    };
   }, []);
 
   useEffect(() => {
@@ -189,7 +199,7 @@ export default function App() {
       else window.scrollTo({ top: 0 });
       return;
     }
-    const path = destination === 'leaderboard' ? '/leaderboard' : focus ? '/#wiki-setup' : '/';
+    const path = destination === 'leaderboard' ? boardHref() : focus ? setupHref() : homeHref();
     if (destination === 'race' && !focus && run) returnToArticle.current = true;
     window.history.pushState({}, '', path);
     setPage(destination);
@@ -198,7 +208,7 @@ export default function App() {
 
   async function submitScore(name) {
     if (!run?.daily || !run.won) throw new Error('Complete the daily challenge first.');
-    await submitDailyScore(run.daily.id, run.path.length - 1, run.elapsedMs, name, run.daily.version);
+    await submitDailyScore(run.daily.id, run.path.length - 1, run.elapsedMs, name, run.daily.version, run.daily.wikiName);
     setRun((current) => current ? { ...current, submitted: true } : current);
     setBoardVersion((version) => version + 1);
   }
@@ -208,7 +218,7 @@ export default function App() {
       <Box component="header" className="site-header">
         <Container maxWidth="xl" className="chronicle-container">
           <Stack direction={{ xs: 'column', sm: 'row' }} alignItems={{ xs: 'stretch', sm: 'center' }} justifyContent="space-between" spacing={1}>
-            <Stack component="a" href="/" onClick={(event) => navigate(event, 'race')} direction="row" alignItems="center" spacing={1.5} sx={{ color: 'inherit', textDecoration: 'none' }}>
+            <Stack component="a" href={homeHref()} onClick={(event) => navigate(event, 'race')} direction="row" alignItems="center" spacing={1.5} sx={{ color: 'inherit', textDecoration: 'none' }}>
               <Crest />
               <Box>
                 <Typography className="brand-name">Wiki Chronicle</Typography>
@@ -216,8 +226,8 @@ export default function App() {
               </Box>
             </Stack>
             <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
-              <Button component="a" href="/#wiki-setup" className="header-wiki-button" variant="contained" onClick={(event) => navigate(event, 'race', true)}>Enter any wiki URL</Button>
-              <Button component="a" href="/leaderboard" className="header-link" variant="outlined" aria-current={page === 'leaderboard' ? 'page' : undefined} onClick={(event) => navigate(event, 'leaderboard')}>Leaderboard</Button>
+              <Button component="a" href={setupHref()} className="header-wiki-button" variant="contained" onClick={(event) => navigate(event, 'race', true)}>Enter any wiki URL</Button>
+              <Button component="a" href={boardHref()} className="header-link" variant="outlined" aria-current={page === 'leaderboard' ? 'page' : undefined} onClick={(event) => navigate(event, 'leaderboard')}>Leaderboard</Button>
             </Stack>
           </Stack>
         </Container>
@@ -225,6 +235,7 @@ export default function App() {
       <Container maxWidth="xl" className="chronicle-container" sx={{ py: { xs: 2, md: 4 } }}>
         {page === 'leaderboard' ? (
           <LeaderboardPage
+            homeHref={homeHref()}
             onBack={(event) => navigate(event, 'race')}
             day={day} refreshKey={boardVersion} run={run} onSubmitScore={submitScore}
           />

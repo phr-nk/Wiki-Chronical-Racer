@@ -11,10 +11,11 @@ function mountLeaderboard(middlewares) {
   });
 }
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  base: mode === 'pages' ? './' : '/',
   plugins: [{
     name: 'wiki-chronicle-leaderboard',
     configureServer(server) { mountLeaderboard(server.middlewares); },
     configurePreviewServer(server) { mountLeaderboard(server.middlewares); },
   }],
-});
+}));

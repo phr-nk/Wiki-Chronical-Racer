@@ -1,10 +1,12 @@
 import { calculateScore } from '../shared/scoring';
+import { staticDailyChallenge, staticMode } from './staticDaily';
 
 export function todayKey() {
   return new Date().toISOString().slice(0, 10);
 }
 
 export async function fetchDailyChallenge(signal) {
+  if (staticMode) return staticDailyChallenge(todayKey());
   const response = await fetch('/api/daily', { cache: 'no-store', signal });
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || 'The daily challenge is unavailable.');

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Alert, Box, Button, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography } from '@mui/material';
-import { getLeaderboard, savedPlayerName, updatePlayerName } from '../leaderboard';
+import { getLeaderboard, localLeaderboard, savedPlayerName, updatePlayerName } from '../leaderboard';
 import { formatChallengeDate } from '../daily';
 import { formatElapsed } from '../../shared/scoring';
 
@@ -72,6 +72,7 @@ export default function Leaderboard({ day, refreshKey, run, onSubmitScore, expan
       <Typography variant="overline" color="text.secondary">Daily leaderboard</Typography>
       <Typography variant={expanded ? 'h4' : 'h6'} component="h2">{expanded ? 'Today’s rankings' : 'Hall of scholars'}</Typography>
       <Typography variant="caption" color="text.secondary">{formatChallengeDate(day)} · UTC</Typography>
+      {localLeaderboard && <Typography variant="body2" color="text.secondary">Scores are saved in this browser.</Typography>}
       <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
         Scores combine clicks and time. Ten seconds counts like one click.
       </Typography>

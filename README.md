@@ -33,3 +33,11 @@ npm start
 The production server listens on port 3000 by default. Set `PORT` to change it. Scores are stored in `data/leaderboard.json`. Set `LEADERBOARD_DATA_DIR` to a persistent directory when deploying. The file store is intended for one server instance.
 
 The wiki must use MediaWiki and permit browser requests to its API. Some wikis may require a server-side proxy to work.
+
+## GitHub Pages
+
+This project includes `.github/workflows/pages.yml`. Put the contents of this project at the repository root, then open **Settings → Pages** and choose **GitHub Actions** as the publishing source. Push to the default branch or run **Deploy Wiki Chronicle to Pages** from the Actions tab. The workflow publishes the `dist/` output of `npm run build:pages`.
+
+For a local static build, run `npm run build:pages` and serve `dist/` with a static file server. The Pages build uses hash navigation for the leaderboard and relative asset paths, including on repository subpaths.
+
+GitHub Pages serves static files and cannot run the Express server. In Pages mode, daily routes are selected in the browser from the bundled route pool and scores are saved only in that browser. Live route verification and a shared leaderboard require the Node server (`npm start`) or a separately hosted backend. Wiki articles still require browser access to each wiki’s MediaWiki API.

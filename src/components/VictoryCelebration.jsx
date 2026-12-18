@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField, Typography } from '@mui/material';
-import { savedPlayerName } from '../leaderboard';
+import { localLeaderboard, savedPlayerName } from '../leaderboard';
 import { calculateScore, formatElapsed } from '../../shared/scoring';
 import './victory.css';
 
@@ -70,7 +70,7 @@ export default function VictoryCelebration({ run, onClose, onPlayAgain, onSubmit
             <Alert severity="success" sx={{ mt: 2 }}>Score submitted. Your best daily score is kept.</Alert>
           ) : (
             <Stack component="form" spacing={1.5} onSubmit={submit} sx={{ mt: 2 }}>
-              <Typography variant="body2" color="text.secondary">Add your score to the daily leaderboard.</Typography>
+              <Typography variant="body2" color="text.secondary">{localLeaderboard ? 'Save your score in this browser.' : 'Add your score to the daily leaderboard.'}</Typography>
               <TextField size="small" label="Player name" value={name} onChange={(event) => setName(event.target.value)} inputProps={{ maxLength: 24 }} required />
               {error && <Alert severity="error">{error}</Alert>}
               <Button type="submit" variant="contained" disabled={submitting}>{submitting ? 'Submitting…' : 'Submit score'}</Button>
