@@ -1,0 +1,32 @@
+.wiki-page {
+  background: #fff;
+  color: #202122;
+  border-radius: 8px;
+  padding: clamp(16px, 3vw, 28px);
+  font: 15px/1.65 Arial, Helvetica, sans-serif;
+  overflow-wrap: break-word;
+  display: flow-root;
+}
+
+.wiki-page h1, .wiki-page h2, .wiki-page h3, .wiki-page h4 {
+  font-family: Georgia, serif;
+  color: #202122;
+  line-height: 1.25;
+}
+.wiki-page h2 { font-size: 1.5em; font-weight: 400; border-bottom: 1px solid #a2a9b1; margin: 1.2em 0 .5em; }
+.wiki-page h3 { font-size: 1.2em; }
+.wiki-page p { margin: 0 0 .9em; }
+.wiki-page a { color: #0645ad; text-decoration: none; }
+.wiki-page a:hover { text-decoration: underline; }
+.wiki-page a.new { color: #ba0000; }
+.wiki-page ul, .wiki-page ol { padding-left: 2em; }
+.wiki-page table { border-collapse: collapse; max-width: 100%; margin: .8em 0; }
+.wiki-page th, .wiki-page td { border: 1px solid #a2a9b1; padding: 5px 8px; vertical-align: top; }
+.wiki-page th { background: #eaecf0; }
+.wiki-page img { max-width: 100%; height: auto; }
+.wiki-page .infobox { float: right; clear: right; margin: 0 0 1em 1em; background: #f8f9fa; font-size: .88em; }
+.wiki-page .hatnote, .wiki-page .shortdescription { color: #54595d; font-style: italic; }
+.wiki-page .mw-editsection, .wiki-page .toc, .wiki-page .navbox, .wiki-page .metadata { display: none; }
+@media (max-width: 600px) {
+  .wiki-page .infobox { float: none; margin: 1em 0; }
+}

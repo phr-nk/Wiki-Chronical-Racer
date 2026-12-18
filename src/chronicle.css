@@ -1,0 +1,203 @@
+.chronicle-app {
+  min-height: 100vh;
+  background-color: #eee3ca;
+  background-image:
+    radial-gradient(ellipse at 12% 14%, #fff9e9b3, transparent 48%),
+    radial-gradient(ellipse at 92% 55%, #d6be8b55, transparent 45%),
+    repeating-linear-gradient(0deg, #8a653608 0 1px, transparent 1px 5px);
+}
+
+.chronicle-app .chronicle-container { max-width: 1320px; }
+
+.site-header {
+  color: #f1d79c;
+  background-color: #491e28;
+  background-image:
+    repeating-linear-gradient(45deg, #e1b66a0a 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(-45deg, #e1b66a0a 0 1px, transparent 1px 16px),
+    linear-gradient(110deg, #5c2832, #3b1922);
+  border-top: 3px solid #c29a50;
+  border-bottom: 5px double #b78b42;
+  box-shadow: 0 3px 12px #50332135;
+}
+
+.site-header .MuiContainer-root { padding-top: 9px; padding-bottom: 9px; }
+.quest-crest { width: 58px; height: 60px; color: #e2bc70; flex-shrink: 0; }
+.site-header .brand-name {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.3rem, 3vw, 1.85rem);
+  letter-spacing: .055em;
+  line-height: 1.15;
+  color: #f8e7ba;
+}
+.site-header .brand-subtitle {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: .67rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: #d8b975;
+}
+.site-header .header-link { color: #f1d79c; border-color: #b78b42; }
+.site-header .header-link:hover { border-color: #f1d79c; background: #ffffff12; }
+.site-header .header-link[aria-current="page"] { background: #ffffff20; border-color: #f1d79c; }
+.site-header .header-wiki-button { color: #44212a; background: #e7c881; }
+.site-header .header-wiki-button:hover { background: #f3d99d; }
+
+.hero-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 370px);
+  gap: 16px;
+  padding: 12px;
+  margin-bottom: 24px;
+  border: 1px solid #b89a60;
+  border-radius: 9px;
+  background:
+    radial-gradient(ellipse at 20% 20%, #fff8e9 0%, transparent 65%),
+    linear-gradient(115deg, #f8edcf, #ead5a9);
+  box-shadow: 0 5px 16px #60441f1c, inset 0 0 35px #b88e4d21;
+}
+.hero-panel::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #bda06a88;
+  border-radius: 5px;
+  pointer-events: none;
+}
+.hero-copy {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(18px, 3.5vw, 44px);
+}
+.hero-copy::after {
+  content: "❦";
+  position: absolute;
+  right: 2%;
+  bottom: -36%;
+  font: clamp(110px, 18vw, 250px) Georgia, serif;
+  color: #a77a32;
+  opacity: .09;
+  pointer-events: none;
+}
+.hero-copy .hero-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  color: #48242b;
+  font-size: clamp(3.1rem, 6vw, 5.4rem);
+  line-height: .98;
+  letter-spacing: -.04em;
+  margin: 5px 0 12px;
+}
+.manuscript-rule {
+  display: flex;
+  align-items: center;
+  width: min(280px, 90%);
+  color: #9c712c;
+  font-size: 10px;
+  gap: 8px;
+}
+.manuscript-rule::before, .manuscript-rule::after {
+  content: "";
+  height: 1px;
+  background: linear-gradient(90deg, #b89350, #b8935060);
+  flex: 1;
+}
+.manuscript-rule::after { transform: rotate(180deg); }
+.hero-copy .hero-description {
+  color: #614b37;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  max-width: 480px;
+  margin-top: 13px;
+  line-height: 1.45;
+}
+
+.daily-card {
+  position: relative;
+  border-radius: 6px;
+  padding: 20px 22px;
+  color: #f5e4b9;
+  background-color: #572630;
+  background-image:
+    repeating-linear-gradient(45deg, #e4b35d0c 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(-45deg, #e4b35d0c 0 1px, transparent 1px 14px),
+    linear-gradient(135deg, #71343b, #461e28);
+  box-shadow: inset 0 0 25px #290d1440;
+}
+.daily-card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 3px double #c89c55;
+  border-radius: 3px;
+  pointer-events: none;
+}
+.daily-card .daily-kicker {
+  font: 700 .78rem "Cinzel", Georgia, serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: #e3c17c;
+}
+.daily-card .daily-star { color: #dbb66d; font-size: 1.4rem; }
+.daily-card .daily-date, .daily-card .daily-wiki, .daily-card .daily-best {
+  color: #e0c99e;
+  font-size: .85rem;
+}
+.daily-card .daily-route {
+  font: 700 clamp(1.45rem, 2.4vw, 2rem)/1.12 "Cormorant Garamond", Georgia, serif;
+  color: #fff0cc;
+  margin: 12px 0 4px;
+}
+.daily-route span { color: #d5a75a; }
+.daily-card .daily-button { background: #e7c881; color: #45212a; }
+.daily-card .daily-button:hover { background: #f3d99d; }
+.daily-card .daily-button.Mui-disabled { background: #a68b63; color: #503d32; }
+
+.chronicle-app .MuiPaper-outlined {
+  border-color: #cbb384;
+  background-color: #fbf2df;
+  box-shadow: 0 3px 10px #61431e12;
+}
+.chronicle-app .setup-panel {
+  background-image: linear-gradient(120deg, #fff8e9, #f7ebd0);
+  border-top: 3px double #b99a61;
+}
+.chronicle-app .setup-panel .MuiTextField-root { background: #fffaf0; border-radius: 5px; }
+.chronicle-app .article-bar {
+  background: linear-gradient(90deg, #ead8b1, #f5e7c9);
+  border-bottom-color: #cbb384;
+}
+.chronicle-app .run-panel { border-top: 3px double #b99a61; }
+.chronicle-app .leaderboard-panel {
+  border-top: 3px double #b99a61;
+  background-image: linear-gradient(145deg, #fff8e9, #f4e5c6);
+}
+.chronicle-app .wiki-page {
+  background: #fffaf0;
+  border: 1px solid #dfcfad;
+  color: #302820;
+  font-family: Georgia, serif;
+}
+.chronicle-app .wiki-page a { color: #365f80; }
+.chronicle-app .wiki-page a.new { color: #a33b38; }
+.chronicle-app .wiki-page th { background: #eee2c9; }
+.chronicle-app .wiki-page th, .chronicle-app .wiki-page td { border-color: #d4c4a3; }
+
+@media (max-width: 760px) {
+  .hero-panel { grid-template-columns: 1fr; gap: 8px; }
+  .hero-copy { padding: 20px 16px; }
+  .hero-copy::after { display: none; }
+  .daily-card { padding: 17px 19px; }
+}
+
+@media (max-width: 450px) {
+  .site-header .quest-crest { width: 42px; height: 46px; }
+  .site-header .brand-name { font-size: 1.1rem; }
+  .site-header .header-link { font-size: .75rem; padding: 5px 8px; }
+}
