@@ -22,7 +22,15 @@ jobs:
           cache: npm
       - uses: actions/configure-pages@v5
       - run: npm ci
-      - run: npm run build:pages
+      - name: Build Pages site
+        env:
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$VITE_SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "Set the SUPABASE_PUBLISHABLE_KEY repository variable first."
+            exit 1
+          fi
+          npm run build:pages
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

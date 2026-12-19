@@ -30,7 +30,7 @@ npm run build
 npm start
 ```
 
-The production server listens on port 3000 by default. Set `PORT` to change it. Scores are stored in `data/leaderboard.json`. Set `LEADERBOARD_DATA_DIR` to a persistent directory when deploying. The file store is intended for one server instance.
+The production server listens on port 3000 by default. Set `PORT` to change it. Without Supabase configured, the Node server stores scores in `data/leaderboard.json`. Set `LEADERBOARD_DATA_DIR` to a persistent directory when deploying. The file store is intended for one server instance.
 
 The wiki must use MediaWiki and permit browser requests to its API. Some wikis may require a server-side proxy to work.
 
@@ -40,4 +40,14 @@ This project includes `.github/workflows/pages.yml`. Put the contents of this pr
 
 For a local static build, run `npm run build:pages` and serve `dist/` with a static file server. The Pages build uses hash navigation for the leaderboard and relative asset paths, including on repository subpaths.
 
-GitHub Pages serves static files and cannot run the Express server. In Pages mode, daily routes are selected in the browser from the bundled route pool and scores are saved only in that browser. Live route verification and a shared leaderboard require the Node server (`npm start`) or a separately hosted backend. Wiki articles still require browser access to each wiki’s MediaWiki API.
+GitHub Pages serves static files and cannot run the Express server. In Pages mode, daily routes are selected in the browser from the bundled route pool. The leaderboard uses Supabase for shared, persistent scores. Wiki articles still require browser access to each wiki’s MediaWiki API.
+
+## Supabase leaderboard
+
+The default project URL is `https://sttfjyoscdfbpyxxgqfc.supabase.co`. To connect your project
+
+1. Run `supabase/leaderboard.sql` in the Supabase SQL Editor to create the leaderboard table. The project must permit the app’s publishable key to read and write that table.
+2. In the GitHub repository, open **Settings → Secrets and variables → Actions → Variables** and add `SUPABASE_PUBLISHABLE_KEY` with the project’s publishable key.
+3. Run **Deploy Wiki Chronicle to Pages** again.
+
+For local Supabase use, set `VITE_SUPABASE_PUBLISHABLE_KEY` in `.env.local` before starting Vite or building. Set `VITE_SUPABASE_URL` there if using a different project. The Pages workflow requires the publishable key variable.

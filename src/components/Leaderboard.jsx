@@ -7,6 +7,7 @@ import { formatElapsed } from '../../shared/scoring';
 export default function Leaderboard({ day, refreshKey, run, onSubmitScore, expanded = false }) {
   const [entries, setEntries] = useState([]);
   const [status, setStatus] = useState('loading');
+  const [loadError, setLoadError] = useState('');
   const [retry, setRetry] = useState(0);
   const [name, setName] = useState(savedPlayerName);
   const [message, setMessage] = useState('');
@@ -53,8 +54,11 @@ export default function Leaderboard({ day, refreshKey, run, onSubmitScore, expan
           setEntries(board.entries);
           setStatus('ready');
         }
-      } catch {
-        if (active) setStatus('error');
+      } catch (error) {
+        if (active) {
+          setLoadError(error.message || 'The leaderboard is unavailable.');
+          setStatus('error');
+        }
       }
     }
     refresh();
@@ -79,7 +83,7 @@ export default function Leaderboard({ day, refreshKey, run, onSubmitScore, expan
       {status === 'loading' && <Typography variant="body2" sx={{ mt: 2 }}>Loading scores…</Typography>}
       {status === 'error' && (
         <Box sx={{ mt: 2 }}>
-          <Typography variant="body2" color="text.secondary">The leaderboard is unavailable.</Typography>
+          <Typography variant="body2" color="text.secondary">{loadError || 'The leaderboard is unavailable.'}</Typography>
           <Button size="small" onClick={() => { setStatus('loading'); setRetry((value) => value + 1); }}>Retry</Button>
         </Box>
       )}

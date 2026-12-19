@@ -1,7 +1,7 @@
 import { staticMode } from './staticDaily';
-import { localBoard, localSubmit, localUpdateName } from './localLeaderboard';
+import { supabaseBoard, supabaseConfigured, supabaseSubmit, supabaseUpdateName } from './supabaseLeaderboard';
 
-export const localLeaderboard = staticMode;
+export const localLeaderboard = false;
 
 const PLAYER_KEY = 'wiki-chronicle:player';
 let memoryPlayer = null;
@@ -39,14 +39,14 @@ async function readResponse(response) {
 }
 
 export async function getLeaderboard() {
-  if (staticMode) return localBoard();
+  if (supabaseConfigured || staticMode) return supabaseBoard();
   return readResponse(await fetch('/api/leaderboard', { cache: 'no-store' }));
 }
 
 export async function updatePlayerName(name) {
   const identity = player();
-  if (staticMode) {
-    const data = localUpdateName(identity.id, name);
+  if (supabaseConfigured || staticMode) {
+    const data = await supabaseUpdateName(identity.id, name);
     savePlayerName(name);
     return data;
   }
@@ -70,8 +70,8 @@ export function savePlayerName(name) {
 
 export async function submitDailyScore(day, clicks, elapsedMs, name, challengeVersion, wikiName) {
   const identity = player();
-  if (staticMode) {
-    const data = localSubmit({ playerId: identity.id, day, clicks, elapsedMs, name, wikiName });
+  if (supabaseConfigured || staticMode) {
+    const data = await supabaseSubmit({ playerId: identity.id, day, clicks, elapsedMs, name, wikiName, version: challengeVersion });
     savePlayerName(name);
     return data;
   }
