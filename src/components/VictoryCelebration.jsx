@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Alert, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField, Typography } from '@mui/material';
 import { localLeaderboard, savedPlayerName } from '../leaderboard';
 import { calculateScore, formatElapsed } from '../../shared/scoring';
+import VictoryShare from './VictoryShare';
 import './victory.css';
 
 const colors = ['#d5a84f', '#742d36', '#f4e4b8', '#587555', '#bb7041'];
@@ -76,6 +77,7 @@ export default function VictoryCelebration({ run, onClose, onPlayAgain, onSubmit
               <Button type="submit" variant="contained" disabled={submitting}>{submitting ? 'Submitting…' : 'Submit score'}</Button>
             </Stack>
           ))}
+          <VictoryShare run={run} />
         </DialogContent>
         <DialogActions sx={{ justifyContent: 'center', pb: 3 }}>
           <Button onClick={onClose} disabled={submitting}>View article</Button>

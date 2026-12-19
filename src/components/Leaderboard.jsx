@@ -78,7 +78,7 @@ export default function Leaderboard({ day, refreshKey, run, onSubmitScore, expan
       <Typography variant="caption" color="text.secondary">{formatChallengeDate(day)} · UTC</Typography>
       {localLeaderboard && <Typography variant="body2" color="text.secondary">Scores are saved in this browser.</Typography>}
       <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-        Scores combine clicks and time. Ten seconds counts like one click.
+        Scores combine clicks and time. Ten seconds counts like one click. Complete the daily challenge and select Submit score to enter the rankings.
       </Typography>
       {status === 'loading' && <Typography variant="body2" sx={{ mt: 2 }}>Loading scores…</Typography>}
       {status === 'error' && (

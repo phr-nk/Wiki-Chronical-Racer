@@ -17,8 +17,10 @@ function database() {
 const today = () => new Date().toISOString().slice(0, 10);
 const table = () => database().from('leaderboard_scores');
 
-function check(error) {
-  if (error) throw new Error(error.message || 'The leaderboard is unavailable.');
+function check(error, operation) {
+  if (!error) return;
+  const code = error.code ? ` (${error.code})` : '';
+  throw new Error(`Could not ${operation} the leaderboard${code}. ${error.message || 'Please try again.'}`);
 }
 
 function playerName(value) {
@@ -36,7 +38,7 @@ export async function supabaseBoard() {
   const day = today();
   const { data, error } = await scope(table().select('name,wiki_name,clicks,elapsed_ms,score'), day)
     .order('score', { ascending: false }).order('elapsed_ms', { ascending: true }).limit(10);
-  check(error);
+  check(error, 'load');
   let rank = 0;
   const entries = (data || []).map((row, index, rows) => {
     if (!index || row.score !== rows[index - 1].score || row.elapsed_ms !== rows[index - 1].elapsed_ms) rank = index + 1;
@@ -48,7 +50,7 @@ export async function supabaseBoard() {
 export async function supabaseUpdateName(playerId, value) {
   const name = playerName(value);
   const { data, error } = await scope(table().update({ name }).eq('player_id', playerId), today()).select('player_id');
-  check(error);
+  check(error, 'update');
   return { ...await supabaseBoard(), updated: Boolean(data?.length) };
 }
 
@@ -57,13 +59,14 @@ export async function supabaseSubmit({ playerId, day, clicks, elapsedMs, name: v
   const name = playerName(value);
   const score = calculateScore(clicks, elapsedMs);
   const { data: previous, error: readError } = await scope(table().select('clicks,elapsed_ms,score,wiki_name').eq('player_id', playerId), day).maybeSingle();
-  check(readError);
+  check(readError, 'read');
   const best = previous && (previous.score > score || (previous.score === score && previous.elapsed_ms <= elapsedMs))
     ? previous : { clicks, elapsed_ms: elapsedMs, score, wiki_name: wikiName };
-  const { error } = await table().upsert({
+  const { data: saved, error } = await table().upsert({
     day, version, player_id: playerId, name, wiki_name: best.wiki_name,
     clicks: best.clicks, elapsed_ms: best.elapsed_ms, score: best.score,
-  }, { onConflict: 'day,version,player_id' });
-  check(error);
-  return supabaseBoard();
+  }, { onConflict: 'day,version,player_id' }).select('player_id').single();
+  check(error, 'save');
+  if (!saved) throw new Error('Supabase did not confirm the score was saved. Please try again.');
+  return { saved: true };
 }
